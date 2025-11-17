@@ -87,7 +87,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
       .eq('id', userId);
   }
 }
-console.log("PRICE ID:", process.env.NEXT_PUBLIC_PRICE_CUSTOMER_BASIC);
+
 async function handleSubscriptionCreated(subscription: Stripe.Subscription) {
   const userId = subscription.metadata?.userId;
   const subscriptionTier = subscription.metadata?.subscriptionTier;
