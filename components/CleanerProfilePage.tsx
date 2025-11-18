@@ -55,7 +55,7 @@ export default function Header() {
               <SheetDescription className="sr-only">
                 User profile and settings
               </SheetDescription>
-              <UserProfile onClose={() => {}} />
+              <UserProfile />
             </SheetHeader>
           </SheetContent>
         </Sheet>

@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import {
   Search,
   Calendar,
@@ -50,7 +50,7 @@ type CleanerWithJoins = CleanerProfile & {
   average_rating?: number;
 };
 
-const CleanerPage = () => {
+function CleanerView() {
   const [activeTab, setActiveTab] = useState("all");
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [cleaners, setCleaners] = useState<CleanerWithJoins[]>([]);
@@ -416,7 +416,7 @@ const CleanerPage = () => {
   ];
 
   const getPageTitle = () => {
-    if (!currentUser) return "Find Cleaner";
+    if (!currentUser) return "Find View";
     return isCleaner(currentUser)
       ? "Available Jobs"
       : "Find Your Perfect Cleaner";
@@ -923,6 +923,14 @@ const CleanerPage = () => {
         </div>
       </main>
     </div>
+  );
+}
+
+const CleanerPage: React.FC = () => {
+  return (
+    <Suspense>
+      <CleanerView />
+    </Suspense>
   );
 };
 
